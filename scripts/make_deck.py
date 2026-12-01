@@ -91,7 +91,7 @@ add('design.fonts={"major":"Avenir Next","minor":"Avenir"}')
 # ============================================================ S1 TITLE
 add(slide("Do Hyperlinks Know Music History?"))
 add(set_bg())
-add(picture(f"{PHOTOS}/orchestra-dark.jpg", 500, 0, 460, H))
+add(picture(f"{PHOTOS}/orchestra-dark.jpg", 500, 55, 460, 307))  # AR preserved (1.5)
 add(rect(480, 0, 14, H, ACCENT))
 add(textbox(40, 120, 420, 60, "Do Hyperlinks Know\\nMusic History?", font=HEAD_FONT))
 add('format.size={"size":36}')
@@ -106,7 +106,7 @@ add('format.color={"color":"' + TEXT + '"}')
 # ============================================================ S2 MOTIVATION
 add(slide("Why this network?"))
 add(set_bg())
-add(picture(f"{PHOTOS}/beethoven-bust.jpg", 40, 90, 400, 266))
+add(picture(f"{PHOTOS}/beethoven-bust.jpg", 80, 95, 270, 405))  # AR preserved (0.67)
 add(textbox(40, 56, 500, 30, "Why this network?", font=HEAD_FONT))
 add('format.size={"size":28}')
 add('format.color={"color":"' + ACCENT + '"}')
@@ -139,7 +139,7 @@ add(textbox(40, 50, 600, 30, "Building the network", font=HEAD_FONT))
 add('format.size={"size":28}')
 add('format.color={"color":"' + ACCENT + '"}')
 add('format.bold=true')
-add(picture(f"{FIGS}/fig_crawl_pipeline.png", 40, 100, 880, 260))
+add(picture(f"{FIGS}/fig_crawl_pipeline.png", 259, 95, 442, 260))  # AR preserved (1.7)
 add(textbox(40, 380, 880, 130,
     "MediaWiki Action API, two hops out from the seed. The raw pool explodes — 47,933 pages — so we keep only pages that at least 8 different neighborhood articles link to (K = 8),\\n"
     "and we remove citation plumbing (ISBN, DOI, OCLC, Wayback Machine...) that cites machinery, not music. Result: 1,427 articles, 20,506 directed edges."))
@@ -157,7 +157,7 @@ add(textbox(40, 110, 430, 380,
     "Direction matters: the seed links out to 250 articles, but only about 60 of them link back (reciprocity 0.20).\\n\\n"
     "We kept only links between articles that both survived the K = 8 filter — every edge is inside the neighborhood.\\n\\n"
     "Duplicated links in one article (same target twice) are counted once."))
-add(picture(f"{PHOTOS}/sheet-music.jpg", 500, 110, 420, 280))
+add(picture(f"{PHOTOS}/sheet-music.jpg", 560, 105, 213, 280))  # AR preserved (0.76)
 add(textbox(500, 400, 420, 60,
     "1,427 nodes · 20,506 directed edges · density 0.010"))
 add('format.size={"size":13}')
@@ -169,7 +169,7 @@ add(textbox(40, 40, 700, 30, "The whole network (Requirement 1)", font=HEAD_FONT
 add('format.size={"size":26}')
 add('format.color={"color":"' + ACCENT + '"}')
 add('format.bold=true')
-add(picture(f"{FIGS}/network.png", 220, 85, 700, 410))
+add(picture(f"{FIGS}/network.png", 300, 88, 574, 410))  # AR preserved (1.4)
 add(textbox(30, 110, 185, 350,
     "One figure, six colors.\\n\\n"
     "Color = Louvain community.\\n"
@@ -232,11 +232,11 @@ add(textbox(40, 40, 860, 30, "How we found communities (Requirement 2 methods)",
 add('format.size={"size":24}')
 add('format.color={"color":"' + ACCENT + '"}')
 add('format.bold=true')
-add(textbox(40, 100, 440, 400,
-    "Modularity Q measures how much more within-community linking a network has than a configuration model would give the same degrees.\\n\\n"
-    "Q = Σ_c [ l_c / m − (d_c / 2m)² ]\\n\\n"
+add(textbox(40, 100, 540, 260,
+    "Modularity Q measures how much more within-community linking a network has than a configuration model would give the same degrees — the fraction of edges that stay inside communities minus what pure chance would give.\\n\\n"
     "Louvain finds partitions greedily: move nodes where Q rises fastest, collapse, repeat. Fast enough for millions of nodes — and it is what NetworkX ships."))
-add(picture(f"{PHOTOS}/piano-keys.jpg", 520, 100, 400, 260))
+add(textbox(40, 400, 540, 40, "The formula, and the number it gives us:", font=HEAD_FONT))
+add(picture(f"{PHOTOS}/piano-keys.jpg", 620, 100, 195, 260))  # AR preserved (0.75)
 add(textbox(520, 380, 400, 110,
     "We run Louvain on the undirected projection (standard practice),\\nseed fixed at 42, resolution 1.0."))
 add('format.size={"size":12.5}')
@@ -552,3 +552,134 @@ if result.returncode != 0:
     print((result.stderr or "")[-1500:])
     raise SystemExit(f"deckcraft-cli failed: exit {result.returncode}")
 print(f"OK -> {OUT_PPTX}")
+
+# ============================================================
+# Post-process: inject native OMML math (Equation) into the saved PPTX.
+# deckcraft-cli has no equation command, so we add real PowerPoint math
+# (m:oMath) XML directly — editable in PowerPoint's equation editor.
+# ============================================================
+import re
+import zipfile
+import shutil as _shutil
+
+OMML_MODULARITY = (
+    '<m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
+    'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+    '<m:r><m:rPr><m:sty m:val="p"/></m:rPr><a:rPr lang="en-US" sz="1600" b="1">'
+    '<a:solidFill><a:srgbClr val="D97757"/></a:solidFill></a:rPr><m:t>Q=</m:t></m:r>'
+    # Q = sum over communities c of [ l_c/m - (d_c/2m)^2 ]
+    '<m:nary><m:naryPr><m:chr m:val="∑"/><m:limLoc m:val="undOvr"/></m:naryPr>'
+    '<m:sub><m:r><a:rPr lang="en-US" sz="1400"/><m:t>c</m:t></m:r></m:sub>'
+    '<m:sup><m:r><a:rPr lang="en-US" sz="1400"/><m:t/></m:r></m:sup>'
+    '<m:e><m:d><m:dPr><m:begChr m:val="["/><m:endChr m:val="]"/></m:dPr><m:e>'
+    '<m:f><m:num><m:sSub><m:e><m:r><a:rPr lang="en-US" sz="1400"/><m:t>l</m:t></m:r></m:e>'
+    '<m:sub><m:r><a:rPr lang="en-US" sz="1400"/><m:t>c</m:t></m:r></m:sub></m:sSub></m:num>'
+    '<m:den><m:r><a:rPr lang="en-US" sz="1400"/><m:t>m</m:t></m:r></m:den></m:f>'
+    '<m:r><a:rPr lang="en-US" sz="1400"><a:solidFill><a:srgbClr val="C3C0B6"/></a:solidFill></a:rPr><m:t>−</m:t></m:r>'
+    '<m:sSup><m:e><m:d><m:dPr><m:begChr m:val="("/><m:endChr m:val=")"/></m:dPr><m:e>'
+    '<m:f><m:num><m:sSub><m:e><m:r><a:rPr lang="en-US" sz="1400"/><m:t>d</m:t></m:r></m:e>'
+    '<m:sub><m:r><a:rPr lang="en-US" sz="1400"/><m:t>c</m:t></m:r></m:sub></m:sSub></m:num>'
+    '<m:den><m:r><a:rPr lang="en-US" sz="1400"/><m:t>2m</m:t></m:r></m:den></m:f>'
+    '</m:e></m:d></m:e><m:sup><m:r><a:rPr lang="en-US" sz="1400"/><m:t>2</m:t></m:r></m:sup></m:sSup>'
+    '</m:e></m:d></m:e></m:nary></m:oMath>'
+)
+
+
+def inject_omml(pptx_path: str) -> None:
+    """Insert the modularity equation as a native equation box on the method slide.
+
+    The method slide is the one containing the sentinel text
+    'The formula, and the number it gives us'. We append an <p:graphicFrame>-free inline
+    shape: a text box whose body holds <m:oMath> inside <a:p>.
+    """
+    from lxml import etree
+
+    ns_p = "http://schemas.openxmlformats.org/presentationml/2006/main"
+    ns_a = "http://schemas.openxmlformats.org/drawingml/2006/main"
+    ns_m = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+
+    tmp = pptx_path + ".tmp"
+    with zipfile.ZipFile(pptx_path) as zin:
+        items = zin.infolist()
+        data = {i.filename: zin.read(i.filename) for i in items}
+
+    target = None
+    for name in list(data):
+        m = re.match(r"ppt/slides/slide(\d+)\.xml$", name)
+        if not m:
+            continue
+        xml = data[name].decode("utf-8")
+        if "The formula, and the number it gives us" in xml:
+            target = name
+            break
+    if target is None:
+        print("OMML: sentinel slide not found; skipped")
+        return
+
+    root = etree.fromstring(data[target])
+    sp_tree = root.find(f"{{{ns_p}}}cSld/{{{ns_p}}}spTree")
+
+    # find the sentinel shape to get its id counter and position below it
+    spTree_ns = f"{{{ns_p}}}sp"
+    max_id = 0
+    sentinel_off_y = 200
+    for sp in sp_tree.iter(f"{{{ns_p}}}sp"):
+        cNvPr = sp.find(f".//{{{ns_p}}}nvSpPr/{{{ns_p}}}cNvPr")
+        if cNvPr is not None:
+            try:
+                max_id = max(max_id, int(cNvPr.get("id")))
+            except (TypeError, ValueError):
+                pass
+        # sentinel y position
+        txt = "".join(t.text or "" for t in sp.iter(f"{{{ns_a}}}t"))
+        if "The formula, and the number it gives us" in txt:
+            off = sp.find(f".//{{{ns_a}}}off")
+            if off is not None:
+                sentinel_off_y = int(off.get("y"))
+    # pictures may carry ids too
+    for pic in sp_tree.iter(f"{{{ns_p}}}pic"):
+        cNvPr = pic.find(f".//{{{ns_p}}}nvPicPr/{{{ns_p}}}cNvPr")
+        if cNvPr is not None:
+            try:
+                max_id = max(max_id, int(cNvPr.get("id")))
+            except (TypeError, ValueError):
+                pass
+
+    # caption above the formula
+    cap_xml = (
+        f'<p:sp xmlns:p="{ns_p}" xmlns:a="{ns_a}">'
+        f'<p:nvSpPr><p:cNvPr id="{max_id + 1}" name="Formula Caption"/>'
+        f'<p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>'
+        f'<p:spPr><a:xfrm><a:off x="730000" y="{sentinel_off_y + 420000}"/>'
+        f'<a:ext cx="4600000" cy="420000"/></a:xfrm>'
+        f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>'
+        f'<p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r>'
+        f'<a:rPr lang="en-US" sz="1200"><a:solidFill><a:srgbClr val="C3C0B6"/></a:solidFill></a:rPr>'
+        f'<a:t>Modularity — the quantity Louvain maximizes:</a:t></a:r></a:p></p:txBody></p:sp>'
+    )
+    math_sp_xml = (
+        f'<p:sp xmlns:p="{ns_p}" xmlns:a="{ns_a}" xmlns:m="{ns_m}">'
+        f'<p:nvSpPr><p:cNvPr id="{max_id + 2}" name="Modularity Equation"/>'
+        f'<p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>'
+        f'<p:spPr><a:xfrm><a:off x="680000" y="{sentinel_off_y + 900000}"/>'
+        f'<a:ext cx="4600000" cy="800000"/></a:xfrm>'
+        f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>'
+        f'<p:txBody><a:bodyPr wrap="square"/><a:lstStyle/>'
+        f'<a:p><a:r><a:rPr lang="en-US" sz="1600"/></a:r>'
+        f'<m:oMathPara><m:oMathParaPr><m:jc m:val="center"/></m:oMathParaPr>'
+        + OMML_MODULARITY +
+        '</m:oMathPara></a:p></p:txBody></p:sp>'
+    )
+
+    sp_tree.append(etree.fromstring(cap_xml))
+    sp_tree.append(etree.fromstring(math_sp_xml))
+    data[target] = etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
+
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for info in items:
+            zout.writestr(info, data[info.filename])
+    _shutil.move(tmp, pptx_path)
+    print(f"OMML: native equation injected into {target}")
+
+
+inject_omml(OUT_PPTX)

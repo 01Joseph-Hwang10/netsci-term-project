@@ -66,11 +66,12 @@
 	High clustering + short paths = the classic small-world signature: local worlds, globally reachable.
 
 	How we found communities (Requirement 2 methods)
-	Modularity Q measures how much more within-community linking a network has than a configuration model would give the same degrees.
-	Q = Σ_c [ l_c / m − (d_c / 2m)² ]
+	Modularity Q measures how much more within-community linking a network has than a configuration model would give the same degrees — the fraction of edges that stay inside communities minus what pure chance would give.
 	Louvain finds partitions greedily: move nodes where Q rises fastest, collapse, repeat. Fast enough for millions of nodes — and it is what NetworkX ships.
+	The formula, and the number it gives us:
 	We run Louvain on the undirected projection (standard practice),
 	seed fixed at 42, resolution 1.0.
+	Modularity — the quantity Louvain maximizes:
 
 	Six communities, Q = 0.520
 	C0 · 412
