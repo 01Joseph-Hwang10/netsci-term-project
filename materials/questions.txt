@@ -1,0 +1,44 @@
+**1. PageRank vs. In-degree**
+- 링크를 적게 받지만 네트워크상 중요도가 높은 문서는 무엇이며, 그 이유는 무엇인가?
+- PageRank와 In-degree 순위 비교 및 연결 구조 분석
+- 교수님이 안내서에서 제시한 기본 방향
+
+**2. Link Prediction (누락된 지식 연결 예측)**
+- 네트워크 구조만으로 위키피디아 문서 간 누락된 연결을 예측할 수 있는가?
+- Common Neighbors, Jaccard Similarity, Adamic–Adar 등을 활용하여 링크 예측 성능 분석
+
+**3. Community Detection (음악사적 구조 발견)**
+- 음악사적 정보를 사전에 제공하지 않고 문서 간 연결만으로 음악 시대, 작곡가, 작품 등의 분류를 발견할 수 있는가?
+- Louvain 알고리즘을 적용하고 실제 음악사적 분류 및 랜덤 네트워크와 비교
+
+**4. Network Robustness (지식 네트워크의 강건성)**
+- 어떤 문서가 사라졌을 때 전체 음악 지식 네트워크의 연결성이 가장 크게 감소하는가?
+- Centrality 기반 노드 제거와 무작위 노드 제거 비교
+
+**5. Rich-get-richer Phenomenon (부익부 현상)**
+- 위키피디아 음악 네트워크의 허브 구조는 선호적 연결(Preferential Attachment) 모델로 설명될 수 있는가?
+- Degree distribution, Power-law fitting, BA model과 Uniform Random Attachment 비교
+
+**6. Network Motif Analysis (반복적인 지식 연결 패턴)**
+- 작곡가, 작품, 음악 이론 등의 문서 사이에 반복적으로 나타나는 고유한 연결 패턴이 존재하는가?
+- Triad Census를 활용하여 실제 네트워크와 degree-preserving random network의 구조적 패턴 비교
+
+**7. Hyperbolic Geometry (지식 네트워크의 숨겨진 기하학적 구조)**
+- 위키피디아 음악 지식의 계층적 구조를 유클리드 공간보다 쌍곡 공간에서 더 효과적으로 표현할 수 있는가?
+- Euclidean Embedding과 Hyperbolic Embedding 비교, Poincaré Disk 시각화 및 링크 예측 성능 분석
+
+**8. Inverse Network Modeling (네트워크 생성 법칙 역추론)**
+- 위키피디아의 음악 지식 네트워크는 인기도에 의한 연결과 의미적 유사성에 의한 연결 중 어느 쪽으로 더 잘 설명되는가?
+- Popularity와 Semantic Similarity를 결합한 확률적 네트워크 생성 모델을 설계하고 실제 네트워크와 비교
+- 각 요소의 가중치를 조절하며 실제 구조를 가장 잘 재현하는 조건 탐색
+
+**9. Semantic–Topological Discrepancy (의미적 관계와 구조적 관계의 불일치)**
+- 위키피디아의 하이퍼링크 구조는 문서 간 의미적 관계를 충실히 반영하는가, 아니면 유명한 문서에 편중되어 있는가?
+- 실제 하이퍼링크 기반 그래프와 텍스트 유사도 기반 그래프를 각각 구축
+- Centrality, Community Structure, Semantic Similarity 등을 비교하여 불일치 분석
+
+**10. Phase Transition & Percolation (지식 네트워크의 상전이)**
+- 위키피디아의 연결이 점차 제거될 때 지식 접근성이 급격하게 붕괴하는 임계 구간이 존재하는가?
+- Percolation Theory를 기반으로 링크 제거에 따른 Giant Component, Reachability 등의 변화 분석
+- 실제 네트워크와 무작위 네트워크의 붕괴 양상
+

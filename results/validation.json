@@ -1,0 +1,141 @@
+{
+  "labeled_nodes": 627,
+  "total_nodes": 1427,
+  "label_coverage": 0.4393833216538192,
+  "eras": [
+    "Baroque",
+    "Classical",
+    "Modern",
+    "Renaissance",
+    "Romantic"
+  ],
+  "purity_era": 0.6921850079744817,
+  "nmi_era": 0.30297863905695904,
+  "ari_era": 0.33596568692974677,
+  "contingency_era": {
+    "0": {
+      "Baroque": 17,
+      "Classical": 84,
+      "Modern": 24,
+      "Renaissance": 2,
+      "Romantic": 22
+    },
+    "1": {
+      "Baroque": 0,
+      "Classical": 3,
+      "Modern": 175,
+      "Renaissance": 0,
+      "Romantic": 42
+    },
+    "2": {
+      "Baroque": 5,
+      "Classical": 45,
+      "Modern": 13,
+      "Renaissance": 0,
+      "Romantic": 152
+    },
+    "3": {
+      "Baroque": 0,
+      "Classical": 1,
+      "Modern": 14,
+      "Renaissance": 0,
+      "Romantic": 7
+    },
+    "4": {
+      "Baroque": 2,
+      "Classical": 2,
+      "Modern": 2,
+      "Renaissance": 1,
+      "Romantic": 3
+    },
+    "5": {
+      "Baroque": 0,
+      "Classical": 0,
+      "Modern": 5,
+      "Renaissance": 0,
+      "Romantic": 6
+    }
+  },
+  "types": [
+    "composer",
+    "form/genre",
+    "institution",
+    "instrument",
+    "media",
+    "musician",
+    "other",
+    "theory",
+    "work"
+  ],
+  "purity_type": 0.52697967764541,
+  "nmi_type": 0.40026501523460767,
+  "ari_type": 0.2868753825630277,
+  "contingency_type": {
+    "0": {
+      "composer": 71,
+      "form/genre": 19,
+      "institution": 8,
+      "instrument": 21,
+      "media": 2,
+      "musician": 19,
+      "other": 94,
+      "theory": 94,
+      "work": 84
+    },
+    "1": {
+      "composer": 60,
+      "form/genre": 0,
+      "institution": 30,
+      "instrument": 0,
+      "media": 11,
+      "musician": 135,
+      "other": 7,
+      "theory": 3,
+      "work": 26
+    },
+    "2": {
+      "composer": 159,
+      "form/genre": 1,
+      "institution": 1,
+      "instrument": 0,
+      "media": 1,
+      "musician": 39,
+      "other": 52,
+      "theory": 1,
+      "work": 6
+    },
+    "3": {
+      "composer": 3,
+      "form/genre": 0,
+      "institution": 1,
+      "instrument": 3,
+      "media": 197,
+      "musician": 0,
+      "other": 7,
+      "theory": 1,
+      "work": 18
+    },
+    "4": {
+      "composer": 5,
+      "form/genre": 1,
+      "institution": 12,
+      "instrument": 121,
+      "media": 0,
+      "musician": 1,
+      "other": 37,
+      "theory": 6,
+      "work": 5
+    },
+    "5": {
+      "composer": 1,
+      "form/genre": 1,
+      "institution": 0,
+      "instrument": 0,
+      "media": 7,
+      "musician": 10,
+      "other": 46,
+      "theory": 0,
+      "work": 0
+    }
+  }
+}

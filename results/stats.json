@@ -1,0 +1,88 @@
+{
+  "n_nodes": 1427,
+  "n_edges": 20506,
+  "density_directed": 0.010077143764171443,
+  "reciprocity": 0.20481810201892128,
+  "clustering_undirected": 0.36443075438385414,
+  "avg_in_degree": 14.370007007708478,
+  "avg_out_degree": 14.370007007708478,
+  "max_in_degree": 121,
+  "max_out_degree": 327,
+  "top_in_degree": [
+    {
+      "title": "Ludwig van Beethoven",
+      "in_degree": 121
+    },
+    {
+      "title": "Symphony No. 5 (Beethoven)",
+      "in_degree": 111
+    },
+    {
+      "title": "Symphony No. 6 (Beethoven)",
+      "in_degree": 78
+    },
+    {
+      "title": "Wolfgang Amadeus Mozart",
+      "in_degree": 72
+    },
+    {
+      "title": "International Music Score Library Project",
+      "in_degree": 70
+    },
+    {
+      "title": "Leopold Stokowski",
+      "in_degree": 69
+    },
+    {
+      "title": "Chicago Symphony Orchestra",
+      "in_degree": 67
+    },
+    {
+      "title": "Joseph Haydn",
+      "in_degree": 67
+    },
+    {
+      "title": "James Levine",
+      "in_degree": 65
+    },
+    {
+      "title": "The Rite of Spring",
+      "in_degree": 65
+    },
+    {
+      "title": "Johann Sebastian Bach",
+      "in_degree": 63
+    },
+    {
+      "title": "Philadelphia Orchestra",
+      "in_degree": 62
+    },
+    {
+      "title": "Johannes Brahms",
+      "in_degree": 61
+    },
+    {
+      "title": "Franz Schubert",
+      "in_degree": 57
+    },
+    {
+      "title": "The Nutcracker",
+      "in_degree": 57
+    }
+  ],
+  "n_weak_components": 1,
+  "largest_weak_fraction": 1.0,
+  "n_strong_components": 1190,
+  "avg_shortest_path_undirected_largest": 2.564517603304729,
+  "avg_clustering_largest": 0.36443075438385414,
+  "modularity_louvain": 0.5200680381681411,
+  "n_communities": 6,
+  "community_sizes": [
+    412,
+    272,
+    260,
+    230,
+    188,
+    65
+  ]
+}

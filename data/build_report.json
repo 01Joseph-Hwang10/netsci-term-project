@@ -1,0 +1,12 @@
+{
+  "seed": "Symphony No. 5 (Beethoven)",
+  "one_hop_pages": 250,
+  "one_hop_crawled": 250,
+  "one_hop_missing": 0,
+  "two_hop_pool_raw": 47933,
+  "node_pool_raw_total": 48184,
+  "indegree_threshold_applied": 8,
+  "final_nodes": 1427,
+  "final_edges": 20506,
+  "duplicate_link_pairs": 0
+}
