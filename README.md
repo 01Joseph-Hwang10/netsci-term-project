@@ -19,57 +19,9 @@ nulls (z ≈ 200, 100 runs).
 |---|---|
 | `deck/final-deck.pptx` | **Final slide deck (24 slides, 12-minute presentation)** — the deliverable |
 | `deck/final-deck.pdf` | same deck as PDF (copy in `report/` too) |
-| `deck/deck.cmds` | deckcraft-cli command script that builds the deck (reproducible) |
-| `deck/final-deck-outline.md` | full text outline of every slide |
-| `deck/final-deck.gif` | one-frame-per-slide preview GIF |
-| `report/final-deck.pdf` | PDF export of the deck |
-| `report/pages/` | rendered PNG of each slide |
-| `assets/figures/` | all analysis figures (dark-theme PNGs) |
-| `assets/photos/` | photos from Unsplash used in the deck |
-| `assets/graphics/` | vector-editable exports (SVG / .vectorcraft / .figcraft) |
-| `data/` | edge list, node list, category labels, build report |
-| `results/` | computed statistics (stats, validation, null model, PageRank, communities) |
-| `research/` | lecture-notes method digest + music-history ground-truth research |
-| `scripts/` | full pipeline (crawl → build → label → analyze → null → validate → deck) |
 | `materials/` | assignment brief, questions list, roadmap, seed survey |
 | `lecture-notes/` | course notes (input material) |
 
-## Pipeline (reproduce everything)
-
-```bash
-PY=/opt/homebrew/Caskroom/miniforge/base/envs/netsci/bin/python   # conda env: netsci
-
-# 1. crawl: seed + two hops via MediaWiki API (resumable; ~1 h with rate limiting)
-python3 scripts/crawl.py "Symphony No. 5 (Beethoven)"
-
-# 2. build edge list (K=8 in-link threshold, citation plumbing removed)
-python3 scripts/build_edgelist.py --min-indegree 8
-
-# 3. fetch Wikipedia categories for every node (weak ground truth)
-python3 scripts/fetch_categories.py
-
-# 4. label nodes with (era, type) from categories
-python3 scripts/label_nodes.py
-
-# 5. core analysis: measures + Louvain + figures
-$PY scripts/analyze.py
-
-# 6. extra theme-matched figures (PageRank scatter, funnel, diagrams...)
-$PY scripts/make_figures_extra.py
-$PY scripts/restyle_dark_figures.py   # re-render base figures in deck theme
-
-# 7. null models: 100 × configuration model + Erdős–Rényi
-$PY scripts/null_model.py --runs 100
-
-# 8. validate communities against music-history labels
-$PY scripts/validate_communities.py
-
-# 9. build the slide deck (numbers injected from results/*.json)
-$PY scripts/make_deck.py
-```
-
-Steps 5–9 are deterministic (Louvain seed 42). Step 1 is resumable — interrupted
-runs pick up from `tmp/crawl_raw.jsonl`.
 
 ## The question
 
