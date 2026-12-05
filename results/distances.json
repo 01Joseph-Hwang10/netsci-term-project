@@ -1,0 +1,70 @@
+{
+  "graph": {
+    "n_nodes": 1427,
+    "n_edges": 20506
+  },
+  "undirected": {
+    "largest_weak_component": 1427,
+    "diameter": 4,
+    "radius": 2,
+    "center": [
+      "Symphony No. 5 (Beethoven)"
+    ],
+    "n_periphery": 823,
+    "diameter_pair": [
+      "20th-century classical music",
+      "7 Wise Dwarfs"
+    ],
+    "diameter_path": [
+      "20th-century classical music",
+      "Franz Liszt",
+      "Allegro non troppo",
+      "Destino",
+      "7 Wise Dwarfs"
+    ],
+    "path_length_distribution": {
+      "0": 1427,
+      "1": 36812,
+      "2": 895604,
+      "3": 1019422,
+      "4": 83064
+    },
+    "percentiles": {
+      "50": 3,
+      "90": 3,
+      "95": 3,
+      "99": 4
+    },
+    "mean_geodesic": 2.562720464129323
+  },
+  "directed": {
+    "n_strong_components": 1190,
+    "gscc_size": 238,
+    "gscc_fraction": 0.16678346180798878,
+    "gscc_diameter": 5,
+    "gscc_diameter_pair": [
+      "Antony Hopkins",
+      "MIDI"
+    ],
+    "gscc_diameter_path": [
+      "Antony Hopkins",
+      "The Guardian",
+      "Napoleon",
+      "Symphony No. 3 (Beethoven)",
+      "Symphony No. 5 (Beethoven)",
+      "MIDI"
+    ]
+  },
+  "example_pairs": {
+    "Mickey Mouse -> Ludwig van Beethoven": [
+      "Mickey Mouse",
+      "Fantasia (1940 film)",
+      "Ludwig van Beethoven"
+    ],
+    "Ludwig van Beethoven -> Mickey Mouse": [
+      "Ludwig van Beethoven",
+      "Fantasia (1940 film)",
+      "Mickey Mouse"
+    ]
+  }
+}
