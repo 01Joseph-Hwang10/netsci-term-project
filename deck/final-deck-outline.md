@@ -182,6 +182,7 @@
 	• above it: elevated by the right pages
 	• below it: raw link counts overstate them
 	Highlighted articles are illustrative cases, not statistical outliers.
+	Caveat: 1,179 of 1,427 pages are dangling (no out-links); their rank mass is redistributed uniformly — a mild bias toward pages linked from active hubs.
 
 	Three articles the links elevate
 	Gustav Nottebohm

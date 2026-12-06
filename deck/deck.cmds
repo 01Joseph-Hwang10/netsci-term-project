@@ -732,7 +732,7 @@ format.size={"size":26}
 format.color={"color":"#D97757"}
 format.bold=true
 insert.picture={"path":"assets/figures/fig_pagerank_indegree.png","rect":[40,90,600,393]}
-insert.textBox={"rect":[660,100,270,400],"text":"PageRank weighs who links to you, not just how many.\n\nDashed line: the proportional benchmark, PR = in-degree / 20,506.\n\nMost articles sit near the diagonal.\n\n• above it: elevated by the right pages\n• below it: raw link counts overstate them\n\nHighlighted articles are illustrative cases, not statistical outliers."}
+insert.textBox={"rect":[660,100,270,400],"text":"PageRank weighs who links to you, not just how many.\n\nDashed line: the proportional benchmark, PR = in-degree / 20,506.\n\nMost articles sit near the diagonal.\n\n• above it: elevated by the right pages\n• below it: raw link counts overstate them\n\nHighlighted articles are illustrative cases, not statistical outliers.\n\nCaveat: 1,179 of 1,427 pages are dangling (no out-links); their rank mass is redistributed uniformly — a mild bias toward pages linked from active hubs."}
 format.font={"family":"Avenir"}
 format.color={"color":"#C3C0B6"}
 format.size={"size":12.5}
