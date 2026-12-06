@@ -26,7 +26,7 @@
 
 	What one edge means
 	An edge A → B exists when article A's body links to article B.
-	Direction matters: the seed links out to 250 articles, but only about 60 of them link back (reciprocity 0.20).
+	Direction matters: the seed links out to 250 articles; of the 248 retained out-links, 111 link back (44.8% seed return) — network-wide, only 1 in 5 links is two-way (reciprocity 0.20).
 	We kept only links between articles that both survived the K = 8 filter — every edge is inside the neighborhood.
 	Duplicated links in one article (same target twice) are counted once.
 	1,427 nodes · 20,506 directed edges · density 0.010
@@ -47,16 +47,16 @@
 	4. Mozart (72)
 	5. IMSLP (70)
 	Average in-degree is 14.4 — hubs are 8-30x above average.
-	Both degree distributions follow a heavy tail: a few articles collect most links.
+	Both degree distributions follow a heavy tail: a few articles collect most links (only 248 nodes have positive out-degree; a formal power-law fit is future work).
 	This is the shape every null model has to respect before we can claim anything else.
 
 	A small world with real neighborhoods
 	Clustering C
 	0.364
-	vs 0.010 for Erdős–Rényi at this density — 36x higher
+	vs 0.018 for Erdős–Rényi on this weighted projection — 20x higher
 	Average path
 	2.56
-	ER expectation 2.73 — equally small
+	ER estimate 2.23 — equally small
 	Reciprocity
 	0.20
 	only 1 in 5 links is two-way
@@ -65,27 +65,28 @@
 	connected as a whole; directed flow is one-way dominated
 	High clustering + short paths = the classic small-world signature: local worlds, globally reachable.
 
-	Four clicks, end to end
+	Four hops, end to end
 	Diameter
 	4
 	longest shortest path: 20th-century classical music → Franz Liszt → Allegro non troppo → Destino → 7 Wise Dwarfs — the far corner is a 1941 Disney short
 	Center
 	the seed
-	radius 2 — Symphony No. 5 sits within 2 clicks of every article; it is the unique center of its own neighborhood
+	radius 2 — Symphony No. 5 sits within 2 hops of every article; it is the unique center of its own neighborhood
 	Distribution
 	median 3
-	96% of article pairs are ≤ 3 clicks apart; only 4% need the full 4. Mean 2.56.
+	96% of article pairs are within 3 hops; only 4% need the full 4. Mean 2.56.
 	Navigable core
 	238 · 17%
 	articles that reach each other following arrows alone (giant strong component); its directed diameter is 5 — the rest flows one way
-	Short paths everywhere, the seed at the exact center — but direction still decides who can reach whom.
+	Undirected hops are not literal clicks; the two-hop crawl implies diameter ≤ 4 — and direction still decides who can reach whom.
 
 	How we found communities (Requirement 2 methods)
 	Modularity Q measures how much more within-community linking a network has than a configuration model would give the same degrees — the fraction of edges that stay inside communities minus what pure chance would give.
 	Louvain finds partitions greedily: move nodes where Q rises fastest, collapse, repeat. Fast enough for millions of nodes — and it is what NetworkX ships.
 	The formula, and the number it gives us:
-	We run Louvain on the undirected projection (standard practice),
-	seed fixed at 42, resolution 1.0.
+	We run Louvain on the weighted undirected projection (standard practice),
+	seed fixed at 42, resolution β = 1.0.
+	Formula: Lecture Note #11, slide 2 (weighted adaptation).
 	Modularity — the quantity Louvain maximizes:
 
 	Six communities, Q = 0.520
@@ -170,27 +171,28 @@
 	Stable across tested random seeds, not necessarily across resolution or crawl settings.
 
 	The cluster music history doesn't have a name for
-	C3 binds The Rite of Spring, The Nutcracker, and Beethoven's Fifth through one fact: Disney used them in Fantasia (1940).
+	C3 binds The Rite of Spring, The Nutcracker, and Beethoven's Fifth through one fact: Disney set them to animation — the first two in Fantasia (1940), the Fifth in Fantasia 2000.
 	Mickey Mouse is 2 hops from Beethoven — Mickey → Fantasia (1940) → Beethoven: the wiring makes them neighbors.
 	No musicological taxonomy contains this cluster. Links record cultural reception, and reception is real structure.
 
 	Popularity is not importance
 	PageRank weighs who links to you, not just how many.
+	Dashed line: the proportional benchmark, PR = in-degree / 20,506.
 	Most articles sit near the diagonal.
-	The outliers are the story:
-	• above: linked by the right pages
-	• below: raw link counts overstate them
+	• above it: elevated by the right pages
+	• below it: raw link counts overstate them
+	Highlighted articles are illustrative cases, not statistical outliers.
 
 	Three articles the links elevate
 	Gustav Nottebohm
-	in-degree 3 → 4.4x expected PageRank
-	Beethoven's own sketch-study scholar. Linked from the seed and from the scholarship around it — an authority link, not a popular one.
+	in-degree 3 → 4.4x the proportional benchmark
+	Beethoven's own sketch-study scholar — an authority link, not a popular one. One scholarly journal (Allgemeine musikalische Zeitung) supplies 77% of its link-driven PageRank inflow.
 	Morse code
-	in-degree 5 → 3.8x expected PageRank
-	The seed's famous 'fate' motif reading. WWII 'V for Victory' ties Beethoven, the SOE, and Churchill into one rerouted link web.
+	in-degree 5 → 3.8x the proportional benchmark
+	The seed's famous 'fate' motif reading: WWII 'V for Victory' ties Beethoven, the SOE, and Churchill — one source (Courtenay Edward Stevens) supplies 71% of its link-driven inflow.
 	Symphony No. 7 (Beethoven)
-	in-degree 18 → PR/in ratio 2x the No. 9's
-	Linked by every sibling symphony plus conductors — the Beethoven cycle acts as a PageRank family subsidy.
+	in-degree 18 → 0.90x benchmark vs the No. 9's 0.43x
+	No. 9 has 2.5x the links but only 1.19x the PageRank — sibling symphonies and conductors act as a PageRank family subsidy.
 
 	But is it just the hubs? (Requirement 3)
 	High-degree articles look clustered in any network. We break the wiring and keep the degrees to find out.
@@ -203,6 +205,7 @@
 	Erdős–Rényi (100 runs):
 	0.174 ± 0.003
 	z = 133
+	Procedure: 100 random graphs per model → Louvain on each → z = (Q_obs − μ) / σ.
 	The observed value is far outside every null — not an accident of hub degrees.
 
 	The result survives weight matching
@@ -226,8 +229,8 @@
 
 	What the links get wrong
 	Baroque vanishes: only 24 era-labeled articles, no Baroque community.
-	C5 is noise — press and identifiers that link everywhere.
-	Era purity 0.69 means 31% of labeled articles sit in the 'wrong' era cluster.
+	C5 is semantic noise for eras — press and reference links that connect everywhere, without being structurally random.
+	Era purity 0.69 = 434 of 627 labeled articles match their community's dominant era; the others are not necessarily mis-clustered.
 	Why that is honest, not failure:
 	• Wikipedia's Baroque coverage is thinner than its Romantic coverage
 	• reception (C3) legitimately outweighs era for some works
@@ -251,7 +254,7 @@
 	Two hops out is one neighborhood
 	links into the seed (other articles pointing at it) were not crawled; a full undirected neighborhood could differ
 	K = 8 is a choice
-	stable at K = 7–9 (1,069–2,069 nodes), but it defines the network's size
+	a practical cutoff, not a proven optimum — stable at K = 7–9 (1,069–2,069 nodes)
 	Louvain on undirected projection
 	directed community detection exists but is less standard; direction is analyzed via reciprocity instead
 	Weak ground truth

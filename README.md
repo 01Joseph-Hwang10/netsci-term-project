@@ -29,7 +29,7 @@ nulls (z ≈ 200, 100 runs).
 > history? No era labels, no composer lists — only who links to whom.
 
 Slides answer it with: crawl pipeline → network measures (small world: C = 0.364,
-36× ER; ⟨d⟩ = 2.56; diameter 4 with the seed at the exact center) → six Louvain
+20× ER; ⟨d⟩ = 2.56; diameter 4 with the seed at the exact center) → six Louvain
 communities → validation against category labels → null-model significance →
 interpretation and limitations.
 
