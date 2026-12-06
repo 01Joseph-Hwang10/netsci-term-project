@@ -17,7 +17,7 @@ nulls (z ≈ 200, 100 runs).
 
 | Path | What it is |
 |---|---|
-| `deck/final-deck.pptx` | **Final slide deck (24 slides, 12-minute presentation)** — the deliverable |
+| `deck/final-deck.pptx` | **Final slide deck (25 slides, 12-minute presentation)** — the deliverable |
 | `deck/final-deck.pdf` | same deck as PDF (copy in `report/` too) |
 | `materials/` | assignment brief, questions list, roadmap, seed survey |
 | `lecture-notes/` | course notes (input material) |
@@ -29,12 +29,14 @@ nulls (z ≈ 200, 100 runs).
 > history? No era labels, no composer lists — only who links to whom.
 
 Slides answer it with: crawl pipeline → network measures (small world: C = 0.364,
-36× ER; ⟨d⟩ = 2.56) → six Louvain communities → validation against category
-labels → null-model significance → interpretation and limitations.
+36× ER; ⟨d⟩ = 2.56; diameter 4 with the seed at the exact center) → six Louvain
+communities → validation against category labels → null-model significance →
+interpretation and limitations.
 
 ## Data summary
 
 - **1,427 articles** · **20,506 directed edges** (density 0.010, reciprocity 0.20)
+- Undirected diameter 4 · radius 2 · median geodesic 3 · giant strong core 238 nodes (17%)
 - Six communities: Classical core (412), 20th-century performers (272),
   Romantic composers (260), *Fantasia*/reception (230), instruments (188),
   press & reference (65)

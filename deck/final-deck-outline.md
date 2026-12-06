@@ -65,6 +65,21 @@
 	connected as a whole; directed flow is one-way dominated
 	High clustering + short paths = the classic small-world signature: local worlds, globally reachable.
 
+	Four clicks, end to end
+	Diameter
+	4
+	longest shortest path: 20th-century classical music → Franz Liszt → Allegro non troppo → Destino → 7 Wise Dwarfs — the far corner is a 1941 Disney short
+	Center
+	the seed
+	radius 2 — Symphony No. 5 sits within 2 clicks of every article; it is the unique center of its own neighborhood
+	Distribution
+	median 3
+	96% of article pairs are ≤ 3 clicks apart; only 4% need the full 4. Mean 2.56.
+	Navigable core
+	238 · 17%
+	articles that reach each other following arrows alone (giant strong component); its directed diameter is 5 — the rest flows one way
+	Short paths everywhere, the seed at the exact center — but direction still decides who can reach whom.
+
 	How we found communities (Requirement 2 methods)
 	Modularity Q measures how much more within-community linking a network has than a configuration model would give the same degrees — the fraction of edges that stay inside communities minus what pure chance would give.
 	Louvain finds partitions greedily: move nodes where Q rises fastest, collapse, repeat. Fast enough for millions of nodes — and it is what NetworkX ships.
@@ -117,7 +132,7 @@
 
 	The cluster music history doesn't have a name for
 	C3 binds The Rite of Spring, The Nutcracker, and Beethoven's Fifth through one fact: Disney used them in Fantasia (1940).
-	Mickey Mouse is 3 hops from Beethoven — but the wiring makes them neighbors.
+	Mickey Mouse is 2 hops from Beethoven — Mickey → Fantasia (1940) → Beethoven: the wiring makes them neighbors.
 	No musicological taxonomy contains this cluster. Links record cultural reception, and reception is real structure.
 
 	Popularity is not importance
