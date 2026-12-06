@@ -124,11 +124,50 @@
 	Era purity 0.69 · NMI 0.30 · ARI 0.34
 	against textbook periodization.
 
+	Does era alignment exceed chance?
+	1,000 label permutations  |  Fixed graph, fixed Louvain partition, 627 labeled articles.
+	Purity: observed vs. random labels
+	Observed
+	69.2%
+	Random mean
+	39.6%
+	+29.6 percentage points
+	Shuffle era labels only; preserve era counts and the original community assignments.
+	Agreement metrics
+	Metric
+	Observed
+	Null mean
+	Purity
+	0.6922
+	0.3963
+	NMI
+	0.3030
+	0.0122
+	ARI
+	0.3360
+	0.0001
+	p = 0.000999
+	All three metrics: 0 / 1,000 null scores reached observed.
+	Conditional on the original partition and the 44% of articles with era labels.
+
 	Beethoven is split in two — and history agrees
 	The composer page sits with the Romantics (C2).
 	His Fifth — our seed — sits with the Classical core (C0).
 	Musicology has said this for a century: Beethoven the bridge, early works Classical, the 'heroic' middle opening the Romantic door.
 	We did not put him there. The links did.
+
+	Does the Beethoven split persist?
+	50 random seeds  |  Same weighted graph and resolution = 1.0.
+	Community count across runs
+	6 communities: 45 / 50     ·     5 communities: 5 / 50
+	Partition agreement
+	Mean pairwise ARI = 0.785
+	Q range: 0.5172–0.5261
+	Mean era purity: 67.4% (range: 63.2–71.1%)
+	Beethoven split
+	50 / 50
+	Biography and Symphony No. 5 remain in separate communities in every tested run.
+	Stable across tested random seeds, not necessarily across resolution or crawl settings.
 
 	The cluster music history doesn't have a name for
 	C3 binds The Rite of Spring, The Nutcracker, and Beethoven's Fifth through one fact: Disney used them in Fantasia (1940).
@@ -165,6 +204,25 @@
 	0.174 ± 0.003
 	z = 133
 	The observed value is far outside every null — not an accident of hub degrees.
+
+	The result survives weight matching
+	100 trials per null model  |  All graphs use unweighted undirected edges.
+	Modularity Q — matched unweighted comparison
+	Observed
+	0.5126
+	Configuration
+	0.1403
+	Erdős–Rényi
+	0.1745
+	Original weighted Q = 0.5201
+	Unweighted Q = 0.5126  ·  5 communities
+	Null diagnostics
+	z = 186.32 / 129.93
+	p = 0.009901 (both)
+	Original edge overlap
+	15.25% retained
+	184,060 swaps per trial; every node degree preserved.
+	No null trial reached observed Q. Edge overlap is a diagnostic, not proof of mixing.
 
 	What the links get wrong
 	Baroque vanishes: only 24 era-labeled articles, no Baroque community.
