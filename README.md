@@ -17,8 +17,8 @@ nulls (z ≈ 200, 100 runs).
 
 | Path | What it is |
 |---|---|
-| `deck/final-deck.pptx` | **Final slide deck (28 slides, 12-minute presentation)** — the deliverable |
-| `deck/final-deck.pdf` | same deck as PDF (copy in `report/` too) |
+| `deck/final-deck.pptx` | **Final slide deck (29 slides, 12-minute presentation)** — the deliverable; the last slide is the filled Contributions table |
+| `deck/contributions-slide.pptx` | standalone copy of the filled Contributions slide (the announcement's separate-file fallback) |
 | `materials/` | assignment brief, questions list, roadmap, seed survey |
 | `lecture-notes/` | course notes (input material) |
 
